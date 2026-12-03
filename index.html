@@ -1,63 +1,766 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html id="html-root" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>Tania WMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{--b:#1E3A8A;--b2:#2563EB;--t:#0F172A;--m:#64748B;--e:#B91C1C}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#0B1F4D,#1E3A8A 55%,#2563EB);color:var(--t)}
-  .box{width:min(400px,92vw);background:#fff;border-radius:18px;padding:30px 28px;box-shadow:0 25px 60px rgba(0,0,0,.35)}
-  h1{margin:0 0 4px;font-size:22px;color:var(--b)}
-  .sub{margin:0 0 22px;color:var(--m);font-size:13px}
-  label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
-  input{width:100%;padding:11px 12px;border:1.5px solid #CBD5E1;border-radius:10px;font-size:15px;outline:none}
-  input:focus{border-color:var(--b2);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-  button{width:100%;margin-top:18px;padding:12px;border:0;border-radius:10px;background:var(--b2);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-  button:disabled{opacity:.6;cursor:default}
-  .msg{min-height:20px;margin-top:12px;font-size:13px;color:var(--e)}
-  .msg.ok{color:#047857}
-  .bar{height:6px;background:#E2E8F0;border-radius:6px;margin-top:14px;overflow:hidden;display:none}
-  .bar i{display:block;height:100%;width:0;background:var(--b2);transition:width .2s}
-  .foot{margin-top:18px;font-size:11.5px;color:var(--m);display:flex;align-items:center;gap:6px}
-  .hide{display:none}
-  [dir=ltr]{direction:ltr;text-align:left}
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:"Font Awesome 5 Free";font-style:normal;font-weight:900;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AAoAAAAABJgAAAHrAwUBAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANMqBeAE2AiQDCMsGBCAFgzQHIBvnAwAuDniTleOJUNRiDEasHIim8hc8H/v7zv2QFkKDlTduFtJOZ0nwyztbApxR/zNy2ySVrxMq3oqY1UClcWTGLLvqpmMKkgmYhSwH3TR/7YWSt+6MAdfIw4RPXJM/0t7+z5Me/Nk6twkMJJrTsBpHkaajCe9zlmFdZgS1OgOdvMkhepBuSSG0ycp/2AINei3CggtToOFDPXy/j/RReVLPIU90IgiANMoDpALQAFrAR4uAWEcq0FUL/D6qKj/PJgQAPaiKrImCATs+UVWomSkHHkySyBQ84dMymAFdj4BVWRjBtKMYnVa2T+LvJOI5MZMTaxNKhbtnYjL5KXaHT6avVUEy+ezU74CT/BNFAVds03KlmfNwv3ygA/VZFDnDhFtEBtxNdiRuImoolV/1+TEiOXM/goBWL9zWHJlz+v8mqwaAl4P3BuCr+oPXAZTVYEIDgMAvZApYUgGAkkbWMn6OATcKaKimB0AAqTtlZBJHdGagEj4r1KtkNThYYbW0urt1eayeZf//ZqAymyad3mFUyORmkGuJkKpVpzWDBpvEpNNIYrugWqpGo0ArHhQMijOLWlC706lelxuqFatSrNSoxGhS6LSgRo2K6PeWqlCnVLVyVVLlntq72mnSlXqKmVdbj3vNe8oZg3MUAAAA) format("woff2")}
+@font-face{font-family:"Font Awesome 5 Brands";font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AAoAAAAABJgAAAHrAwUBAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANMqBeAE2AiQDCMsGBCAFgzQHIBvnAwAuDniTleOJUNRiDEasHIim8hc8H/v7zv2QFkKDlTduFtJOZ0nwyztbApxR/zNy2ySVrxMq3oqY1UClcWTGLLvqpmMKkgmYhSwH3TR/7YWSt+6MAdfIw4RPXJM/0t7+z5Me/Nk6twkMJJrTsBpHkaajCe9zlmFdZgS1OgOdvMkhepBuSSG0ycp/2AINei3CggtToOFDPXy/j/RReVLPIU90IgiANMoDpALQAFrAR4uAWEcq0FUL/D6qKj/PJgQAPaiKrImCATs+UVWomSkHHkySyBQ84dMymAFdj4BVWRjBtKMYnVa2T+LvJOI5MZMTaxNKhbtnYjL5KXaHT6avVUEy+ezU74CT/BNFAVds03KlmfNwv3ygA/VZFDnDhFtEBtxNdiRuImoolV/1+TEiOXM/goBWL9zWHJlz+v8mqwaAl4P3BuCr+oPXAZTVYEIDgMAvZApYUgGAkkbWMn6OATcKaKimB0AAqTtlZBJHdGagEj4r1KtkNThYYbW0urt1eayeZf//ZqAymyad3mFUyORmkGuJkKpVpzWDBpvEpNNIYrugWqpGo0ArHhQMijOLWlC706lelxuqFatSrNSoxGhS6LSgRo2K6PeWqlCnVLVyVVLlntq72mnSlXqKmVdbj3vNe8oZg3MUAAAA) format("woff2")}
+
+.fa, .fa-brands, .fa-classic, .fa-regular, .fa-sharp, .fa-solid, .fab, .far, .fas { -webkit-font-smoothing: antialiased; display: var(--fa-display,inline-block); font-style: normal; font-variant: normal; line-height: 1; text-rendering: auto; }
+.fa-classic, .fa-regular, .fa-solid, .far, .fas { font-family: "Font Awesome 6 Free"; }
+.fa-brands, .fab { font-family: "Font Awesome 6 Brands"; }
+.fa-fw { text-align: center; width: 1.25em; }
+.fa-circle-exclamation::before, .fa-exclamation-circle::before { content: ""; }
+.fa-lock::before { content: ""; }
+.fa-users::before { content: ""; }
+.fa-user::before { content: ""; }
+.fa-key::before { content: ""; }
+.fa-globe::before { content: ""; }
+.fa-arrow-right-to-bracket::before, .fa-sign-in::before { content: ""; }
+.fa-check-circle::before, .fa-circle-check::before { content: ""; }
+.fa-shield-alt::before, .fa-shield-halved::before { content: ""; }
+.fa-cube::before { content: ""; }
+.fa-eye::before { content: ""; }
+.fa-circle-info::before, .fa-info-circle::before { content: ""; }
+.fa-clock-four::before, .fa-clock::before { content: ""; }
+.fa-bolt::before, .fa-zap::before { content: ""; }
+.fa-boxes-alt::before, .fa-boxes-stacked::before, .fa-boxes::before { content: ""; }
+.fa-warehouse::before { content: ""; }
+.fa-check::before { content: ""; }
+.fa-exclamation-triangle::before, .fa-triangle-exclamation::before, .fa-warning::before { content: ""; }
+:host, :root { --fa-style-family-brands: "Font Awesome 6 Brands"; --fa-font-brands: normal 400 1em/1 "Font Awesome 6 Brands"; }
+.fa-brands, .fab { font-weight: 400; }
+.fa-microsoft::before { content: ""; }
+:host, :root { --fa-font-regular: normal 400 1em/1 "Font Awesome 6 Free"; }
+:host, :root { --fa-style-family-classic: "Font Awesome 6 Free"; --fa-font-solid: normal 900 1em/1 "Font Awesome 6 Free"; }
+.fa-solid, .fas { font-weight: 900; }
+*, ::before, ::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0px; overflow: hidden; padding: 0px !important; }
+.wms-input { width: 100%; outline: none; background: rgba(255, 255, 255, 0.07) !important; border: 1.5px solid rgba(255, 255, 255, 0.13) !important; color: rgb(255, 255, 255) !important; border-radius: 12px !important; padding: 13px 46px 13px 16px !important; font-size: 14px !important; transition: 0.3s !important; font-family: inherit !important; }
+[dir="rtl"] .wms-input { padding: 13px 16px 13px 46px !important; }
+.wms-input:focus { background: rgba(255, 255, 255, 0.11) !important; border-color: rgb(37, 99, 235) !important; box-shadow: rgba(37, 99, 235, 0.22) 0px 0px 0px 3px !important; }
+.wms-input::placeholder { color: rgba(255, 255, 255, 0.3) !important; }
+.btn-login { width: 100%; padding: 14px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 12px; background: linear-gradient(135deg, rgb(37, 99, 235) 0%, rgb(29, 78, 216) 60%, rgb(30, 58, 138) 100%); color: rgb(255, 255, 255); font-size: 15px; font-weight: 700; cursor: pointer; position: relative; overflow: hidden; transition: 0.3s; font-family: inherit; letter-spacing: 0.3px; }
+.btn-login:hover:not(:disabled) { transform: translateY(-2px); box-shadow: rgba(37, 99, 235, 0.48) 0px 10px 32px; filter: brightness(1.08); }
+.btn-login:active { transform: translateY(0px) !important; }
+.btn-login:disabled { opacity: 0.65; cursor: not-allowed; }
+.stat-card { transition: 0.3s; animation: 0.55s ease 0s 1 normal both running fadeInUp; }
+.stat-card:hover { transform: translateY(-4px) !important; border-color: rgba(37, 99, 235, 0.45) !important; }
+.glass { background: rgba(10, 17, 35, 0.7); backdrop-filter: blur(28px); border: 1px solid rgba(255, 255, 255, 0.1); }
+.glass-lt { background: rgba(255, 255, 255, 0.055); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.09); }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 2px; }
+@media (max-width: 991px){.stats-panel { display: none !important; }
+.login-panel { width: 100% !important; max-width: 460px !important; }}
+@media (max-width: 480px){.card-inner { padding: 26px 18px !important; border-radius: 18px !important; }}
+#login-screen { position: fixed; inset: 0px; z-index: 9999; background: rgb(15, 23, 42); overflow: auto; font-family: Cairo, Inter, sans-serif; transition: opacity 0.6s; }
+:root { --navy: #1B2D6B; --navy-dark: #0D1B3E; --navy-mid: #243580; --crimson: #E8174B; --crimson-l: #FF3A68; --slate: #F0F4FF; --slate-mid: #DCE4F5; --white: #FFFFFF; --gray-100: #F7F8FC; --gray-200: #E8EBF4; --gray-300: #C5CBE0; --gray-500: #7A84A8; --gray-700: #3D4870; --text-main: #0D1B3E; --text-sec: #4A5480; --success: #10B97A; --warning: #F59E0B; --danger: #EF4444; --info: #3B82F6; --sidebar-w: 260px; --header-h: 64px; --radius: 12px; --radius-sm: 8px; --shadow: 0 2px 16px rgba(13,27,62,.10); --shadow-lg: 0 8px 40px rgba(13,27,62,.16); --trans: .2s ease; }
+[lang="ar"] { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+* { box-sizing: border-box; margin: 0px; padding: 0px; }
+html, body { height: 100%; font-family: "Segoe UI", Tahoma, sans-serif; background: var(--slate); color: var(--text-main); overflow: hidden; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+.fb-hide { display: none !important; }
+:root { --navy: #1B2D6B; --navy-dark: #0B1633; --navy-mid: #2A3F8F; --crimson: #E8174B; --crimson-l: #FF4874; --slate: #F3F5FB; --slate-mid: #E4E9F5; --gray-100: #F5F7FC; --gray-200: #E6EAF3; --gray-300: #C9D0E3; --radius: 16px; --radius-sm: 10px; --shadow: 0 1px 2px rgba(11,22,51,.04),0 4px 18px -6px rgba(11,22,51,.10); --shadow-lg: 0 2px 4px rgba(11,22,51,.05),0 18px 44px -12px rgba(11,22,51,.22); --grad-brand: linear-gradient(135deg,#1B2D6B 0%,#2A3F8F 55%,#3B4FB0 100%); --grad-accent: linear-gradient(135deg,#E8174B 0%,#FF4874 100%); --ring: 0 0 0 4px rgba(27,45,107,.12); --trans: .22s cubic-bezier(.2,.8,.2,1); }
+@media (max-width: 1366px){:root { --sidebar-w: 236px; }}
+@media (pointer: coarse){* { -webkit-tap-highlight-color: rgba(232, 23, 75, 0.12); }
+::-webkit-scrollbar { width: 0px; height: 6px; }}
+[onclick*="directLogin"], #direct-login-btn, .direct-login { display: none !important; }
+:root { --pn-deep: #0B2658; --pn-mid: #1B4C93; --pn-light: #3E7FC6; --pn-navy: #13407F; --pn-soft: #A9CBEF; --pn-soft2: #8CBBEB; --pn-tint: #D3E3FA; --pn-line: #E2EAF4; --pn-line2: #C5D3E6; --pn-pearl: #E4F2FD; --pn-bg: #F5F8FC; --pn-bg2: #EEF3FA; --pn-ink: #0A1F44; --pn-ink2: #4D6283; --pn-ink3: #7D8FAD; --pn-deep-rgb: 11,38,88; --pn-navy-rgb: 19,64,127; --pn-mid-rgb: 27,76,147; --pn-light-rgb: 62,127,198; --pn-soft-rgb: 169,203,239; --pn-tint-rgb: 211,227,250; --pn-bg-rgb: 245,248,252; }
+body:not([data-theme="dark"]) { --navy: var(--pn-navy); --navy-dark: var(--pn-deep); --navy-mid: var(--pn-mid); --slate: var(--pn-bg); --slate-mid: var(--pn-bg2); --gray-100: var(--pn-bg2); --gray-200: var(--pn-line); --gray-300: var(--pn-line2); --gray-500: var(--pn-ink3); --gray-700: var(--pn-ink2); --text-main: var(--pn-ink); --text-sec: var(--pn-ink2); --grad-brand: linear-gradient(135deg,var(--pn-light) 0%,var(--pn-mid) 48%,var(--pn-deep) 100%); --shadow: inset 0 1px 0 #fff,0 1px 2px rgba(var(--pn-navy-rgb),.05),0 14px 34px -16px rgba(var(--pn-navy-rgb),.30); --shadow-lg: inset 0 1px 0 #fff,0 2px 4px rgba(var(--pn-navy-rgb),.08),0 24px 46px -18px rgba(var(--pn-navy-rgb),.40); --ring: 0 0 0 4px rgba(var(--pn-mid-rgb),.14); }
+:root { --pn-water: linear-gradient(135deg,var(--pn-light) 0%,var(--pn-mid) 48%,var(--pn-deep) 100%); --pn-water-v: linear-gradient(180deg,var(--pn-light) 0%,var(--pn-mid) 42%,var(--pn-deep) 100%); --pn-pearl: linear-gradient(135deg,#ffffff 0%,var(--pn-pearl) 30%,#EEE9FB 55%,#FDF0F6 75%,#E3FBF5 100%); --pn-rim: linear-gradient(135deg,#ffffff,var(--pn-tint) 30%,#E2D9FA 55%,#FBDDEB 75%,#C8F5EC); --pn-glass: linear-gradient(150deg,rgba(255,255,255,.96),rgba(var(--pn-bg-rgb),.86)); --pn-ease: cubic-bezier(.22,1,.36,1); }
+@keyframes blink { 
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@keyframes fadeInUp { 
+  0% { opacity: 0; transform: translateY(28px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+@keyframes floatDn { 
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(16px) rotate(4deg); }
+}
+@keyframes floatUp { 
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+@keyframes forklift { 
+  0% { transform: translateX(-260px); }
+  100% { transform: translateX(110vw); }
+}
+@keyframes glowPulse { 
+  0%, 100% { box-shadow: rgba(37, 99, 235, 0.18) 0px 0px 24px 0px; }
+  50% { box-shadow: rgba(37, 99, 235, 0.38) 0px 0px 48px 8px; }
+}
+@keyframes gridScroll { 
+  0% { background-position: 0px 0px; }
+  100% { background-position: 0px 60px; }
+}
+@keyframes logoBreath { 
+  0%, 100% { transform: scale(1); filter: drop-shadow(rgba(37, 99, 235, 0.45) 0px 0px 10px); }
+  50% { transform: scale(1.05); filter: drop-shadow(rgba(37, 99, 235, 0.75) 0px 0px 22px); }
+}
+@keyframes rackFade { 
+  0% { opacity: 0; }
+  100% { opacity: 0.07; }
+}
+@keyframes slideInL { 
+  0% { transform: translateX(-44px); opacity: 0; }
+  100% { transform: translateX(0px); opacity: 1; }
+}
+@keyframes slideInR { 
+  0% { transform: translateX(44px); opacity: 0; }
+  100% { transform: translateX(0px); opacity: 1; }
+}
+@keyframes spinR { 
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
 </style>
 </head>
 <body>
-<main class="box" id="box">
-  <h1>Tania WMS</h1>
-  <p class="sub">منصة إدارة مستودعات قطع الغيار — الدخول للمصرّح لهم فقط</p>
-  <form id="f" autocomplete="on">
-    <label for="u">البريد الإلكتروني أو اسم المستخدم</label>
-    <input id="u" name="username" autocomplete="username" dir="ltr" required>
-    <label for="p">كلمة المرور</label>
-    <input id="p" name="password" type="password" autocomplete="current-password" dir="ltr" required>
-    <button id="go" type="submit">دخول</button>
-  </form>
-  <div id="adm" class="hide">
-    <label for="file">نسخة جديدة من المنصة (ملف HTML)</label>
-    <input id="file" type="file" accept=".html,text/html">
-    <button id="up" type="button">رفع النسخة</button>
-    <button id="open" type="button" style="background:#0F766E">فتح المنصة</button>
+<div id="login-screen">
+  <div id="ls-inner" dir="rtl" style="min-height:100vh;background:#0F172A;position:relative;overflow:hidden;">
+
+    <!-- ANIMATED BACKGROUND -->
+    <div style="position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;">
+      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(99,102,241,0.16) 1px,transparent 1px);background-size:40px 40px;animation:gridScroll 10s linear infinite;"></div>
+      <div style="position:absolute;top:-160px;left:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.22) 0%,transparent 70%);animation:floatUp 9s ease-in-out infinite;"></div>
+      <div style="position:absolute;bottom:-120px;right:-100px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,0.16) 0%,transparent 70%);animation:floatDn 11s ease-in-out infinite;"></div>
+      <div style="position:absolute;top:35%;right:18%;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,0.13) 0%,transparent 70%);animation:floatUp 14s ease-in-out infinite 4s;"></div>
+      <svg style="position:absolute;bottom:0;left:0;width:52%;animation:rackFade 2.5s ease both;" viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" fill="#fff">
+        <rect x="8" y="0" width="12" height="420"/><rect x="198" y="0" width="10" height="420"/>
+        <rect x="388" y="0" width="10" height="420"/><rect x="578" y="0" width="12" height="420"/>
+        <rect x="8" y="80" width="582" height="9"/><rect x="8" y="180" width="582" height="9"/>
+        <rect x="8" y="280" width="582" height="9"/><rect x="8" y="380" width="582" height="9"/>
+        <rect x="28" y="50" width="62" height="30" rx="5"/><rect x="108" y="54" width="52" height="26" rx="5"/>
+        <rect x="218" y="48" width="58" height="32" rx="5"/><rect x="300" y="52" width="68" height="28" rx="5"/>
+        <rect x="408" y="50" width="50" height="30" rx="5"/><rect x="488" y="53" width="72" height="27" rx="5"/>
+        <rect x="24" y="148" width="70" height="32" rx="5"/><rect x="112" y="152" width="58" height="28" rx="5"/>
+        <rect x="214" y="146" width="64" height="34" rx="5"/><rect x="308" y="150" width="57" height="30" rx="5"/>
+        <rect x="402" y="148" width="72" height="32" rx="5"/><rect x="492" y="150" width="62" height="30" rx="5"/>
+        <rect x="28" y="248" width="62" height="30" rx="5"/><rect x="108" y="250" width="74" height="28" rx="5"/>
+        <rect x="218" y="246" width="57" height="34" rx="5"/><rect x="296" y="250" width="70" height="28" rx="5"/>
+        <rect x="406" y="248" width="54" height="30" rx="5"/><rect x="486" y="251" width="77" height="27" rx="5"/>
+      </svg>
+      <svg style="position:absolute;top:16px;right:28px;width:120px;opacity:0.065;" viewBox="0 0 100 100" fill="#fff">
+        <rect x="0" y="0" width="40" height="40" fill="none" stroke="#fff" stroke-width="4"/>
+        <rect x="10" y="10" width="20" height="20"/>
+        <rect x="60" y="0" width="40" height="40" fill="none" stroke="#fff" stroke-width="4"/>
+        <rect x="70" y="10" width="20" height="20"/>
+        <rect x="0" y="60" width="40" height="40" fill="none" stroke="#fff" stroke-width="4"/>
+        <rect x="10" y="70" width="20" height="20"/>
+        <rect x="55" y="55" width="8" height="8"/><rect x="68" y="55" width="8" height="8"/>
+        <rect x="81" y="55" width="8" height="8"/><rect x="55" y="68" width="8" height="8"/>
+        <rect x="81" y="68" width="8" height="8"/><rect x="68" y="81" width="8" height="8"/>
+        <rect x="55" y="81" width="8" height="8"/><rect x="81" y="81" width="8" height="8"/>
+      </svg>
+      <div style="position:absolute;bottom:56px;animation:forklift 20s linear infinite;opacity:0.09;">
+        <svg width="130" height="75" viewBox="0 0 130 75" fill="#fff">
+          <rect x="32" y="28" width="64" height="30" rx="5"/>
+          <rect x="68" y="10" width="24" height="22" rx="3"/>
+          <rect x="22" y="6" width="7" height="52"/>
+          <rect x="5" y="40" width="24" height="5"/>
+          <rect x="5" y="50" width="24" height="5"/>
+          <circle cx="48" cy="62" r="11" fill="none" stroke="#fff" stroke-width="4"/>
+          <circle cx="84" cy="62" r="11" fill="none" stroke="#fff" stroke-width="4"/>
+          <circle cx="48" cy="62" r="4"/><circle cx="84" cy="62" r="4"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div style="position:relative;z-index:10;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 32px;gap:32px;flex-wrap:wrap;">
+
+      <!-- LEFT: STATS PANEL -->
+      <div class="stats-panel" style="flex:1;min-width:0;max-width:680px;animation:slideInL 0.7s ease both;">
+        <div style="margin-bottom:30px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;">
+            <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.14);border:1px solid rgba(37,99,235,0.28);border-radius:30px;padding:6px 14px;font-size:12px;font-weight:700;color:#93C5FD;">
+              <span style="width:7px;height:7px;border-radius:50%;background:#3B82F6;animation:blink 2s infinite;display:inline-block;"></span>
+              <span id="ls-online">النظام يعمل • وضع محلي (بيانات داخل المتصفح)</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);border-radius:30px;padding:6px 13px;font-size:11px;font-weight:700;color:#6EE7B7;">
+              <span style="width:6px;height:6px;border-radius:50%;background:#10B981;animation:blink 1.5s infinite;display:inline-block;"></span>
+              <span id="ls-datasrc"><span data-en="● Demo data" data-ar="● بيانات تجريبية" data-ls="1">● بيانات تجريبية</span></span>
+            </div>
+          </div>
+          <h1 style="font-size:clamp(26px,3.2vw,44px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:12px;">
+            <span style="color:#3B82F6;" id="ls-t1">منصة إدارة</span><br>
+            <span id="ls-t2">مستودعات قطع الغيار</span>
+          </h1>
+          <p id="ls-desc" style="color:rgba(255,255,255,0.48);font-size:14.5px;max-width:500px;line-height:1.75;margin:0;">نظام متكامل لإدارة وتتبع قطع الغيار في المستودعات — واجهة تكامل SAP S/4HANA (وضع محاكاة).</p>
+        </div>
+
+        <!-- Stats grid -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;">
+          <div class="stat-card glass-lt" style="border-radius:16px;padding:18px 16px;animation-delay:0.08s;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;">
+              <div style="width:40px;height:40px;border-radius:11px;background:rgba(37,99,235,0.2);display:flex;align-items:center;justify-content:center;"><i class="fas fa-boxes-stacked" style="color:#60A5FA;font-size:16px;"></i></div>
+              <span style="font-size:10px;color:#10B981;font-weight:700;background:rgba(16,185,129,0.14);padding:2px 8px;border-radius:20px;"><span data-en="Live" data-ar="مباشر" data-ls="1">مباشر</span></span>
+            </div>
+            <div id="sc1" style="font-size:clamp(20px,2.5vw,30px);font-weight:800;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">0</div>
+            <div id="sl1" style="font-size:11px;color:rgba(255,255,255,0.42);margin-top:5px;font-weight:600;">إجمالي الأصناف</div>
+          </div>
+          <div class="stat-card glass-lt" style="border-radius:16px;padding:18px 16px;animation-delay:0.16s;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;">
+              <div style="width:40px;height:40px;border-radius:11px;background:rgba(16,185,129,0.2);display:flex;align-items:center;justify-content:center;"><i class="fas fa-circle-check" style="color:#34D399;font-size:16px;"></i></div>
+              <span style="font-size:10px;color:#10B981;font-weight:700;background:rgba(16,185,129,0.14);padding:2px 8px;border-radius:20px;"><span data-en="Live" data-ar="مباشر" data-ls="1">مباشر</span></span>
+            </div>
+            <div id="sc2" style="font-size:clamp(20px,2.5vw,30px);font-weight:800;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">0</div>
+            <div id="sl2" style="font-size:11px;color:rgba(255,255,255,0.42);margin-top:5px;font-weight:600;">الأصناف المتاحة</div>
+          </div>
+          <div class="stat-card glass-lt" style="border-radius:16px;padding:18px 16px;animation-delay:0.24s;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;">
+              <div style="width:40px;height:40px;border-radius:11px;background:rgba(249,115,22,0.2);display:flex;align-items:center;justify-content:center;"><i class="fas fa-clock" style="color:#FB923C;font-size:16px;"></i></div>
+              <span style="font-size:10px;color:#F59E0B;font-weight:700;background:rgba(245,158,11,0.14);padding:2px 8px;border-radius:20px;"><span data-en="Reserved" data-ar="محجوز" data-ls="1">محجوز</span></span>
+            </div>
+            <div id="sc3" style="font-size:clamp(20px,2.5vw,30px);font-weight:800;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">0</div>
+            <div id="sl3" style="font-size:11px;color:rgba(255,255,255,0.42);margin-top:5px;font-weight:600;">الأصناف المحجوزة</div>
+          </div>
+          <div class="stat-card glass-lt" style="border-radius:16px;padding:18px 16px;animation-delay:0.32s;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;">
+              <div style="width:40px;height:40px;border-radius:11px;background:rgba(139,92,246,0.2);display:flex;align-items:center;justify-content:center;"><i class="fas fa-warehouse" style="color:#A78BFA;font-size:16px;"></i></div>
+              <span style="font-size:10px;color:#10B981;font-weight:700;background:rgba(16,185,129,0.14);padding:2px 8px;border-radius:20px;"><span data-en="Active" data-ar="فعّال" data-ls="1">فعّال</span></span>
+            </div>
+            <div id="sc4" style="font-size:clamp(20px,2.5vw,30px);font-weight:800;color:#fff;line-height:1;">0</div>
+            <div id="sl4" style="font-size:11px;color:rgba(255,255,255,0.42);margin-top:5px;font-weight:600;">المستودعات النشطة</div>
+          </div>
+          <div class="stat-card glass-lt" style="border-radius:16px;padding:18px 16px;animation-delay:0.40s;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;">
+              <div style="width:40px;height:40px;border-radius:11px;background:rgba(20,184,166,0.2);display:flex;align-items:center;justify-content:center;"><i class="fas fa-users" style="color:#2DD4BF;font-size:16px;"></i></div>
+              <span style="font-size:10px;color:#10B981;font-weight:700;background:rgba(16,185,129,0.14);padding:2px 8px;border-radius:20px;"><span data-en="Connected" data-ar="متصل" data-ls="1">متصل</span></span>
+            </div>
+            <div id="sc5" style="font-size:clamp(20px,2.5vw,30px);font-weight:800;color:#fff;line-height:1;">0</div>
+            <div id="sl5" style="font-size:11px;color:rgba(255,255,255,0.42);margin-top:5px;font-weight:600;">المستخدمين النشطين</div>
+          </div>
+          <div class="stat-card glass-lt" style="border-radius:16px;padding:18px 16px;animation-delay:0.48s;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;">
+              <div style="width:40px;height:40px;border-radius:11px;background:rgba(244,63,94,0.2);display:flex;align-items:center;justify-content:center;"><i class="fas fa-bolt" style="color:#FB7185;font-size:16px;"></i></div>
+              <span style="font-size:10px;color:#10B981;font-weight:700;background:rgba(16,185,129,0.14);padding:2px 8px;border-radius:20px;"><span data-en="Live" data-ar="مباشر" data-ls="1">مباشر</span></span>
+            </div>
+            <div id="sc6" style="font-size:clamp(20px,2.5vw,30px);font-weight:800;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">0</div>
+            <div id="sl6" style="font-size:11px;color:rgba(255,255,255,0.42);margin-top:5px;font-weight:600;">عمليات اليوم</div>
+          </div>
+        </div>
+
+        <!-- Integrations bar -->
+        <div class="glass-lt" style="border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span id="ls-int" style="font-size:11px;color:rgba(255,255,255,0.38);font-weight:700;letter-spacing:0.6px;text-transform:uppercase;">التكاملات المدعومة:</span>
+          <div style="display:flex;align-items:center;gap:7px;background:rgba(37,99,235,0.14);border:1px solid rgba(37,99,235,0.24);border-radius:8px;padding:5px 12px;">
+            <i class="fas fa-cube" style="color:#60A5FA;font-size:12px;"></i>
+            <span style="font-size:12px;color:#93C5FD;font-weight:700;">SAP S/4HANA</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;background:rgba(99,102,241,0.14);border:1px solid rgba(99,102,241,0.24);border-radius:8px;padding:5px 12px;">
+            <i class="fab fa-microsoft" style="color:#818CF8;font-size:12px;"></i>
+            <span style="font-size:12px;color:#A5B4FC;font-weight:700;">Active Directory</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:5px 12px;">
+            <i class="fas fa-shield-halved" style="color:#34D399;font-size:12px;"></i>
+            <span id="ls-ssl-badge" style="font-size:12px;color:#6EE7B7;font-weight:700;">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LOGIN CARD -->
+      <div class="login-panel" style="width:440px;flex-shrink:0;animation:slideInR 0.7s ease both;">
+        <div class="card-inner glass" style="border-radius:24px;padding:36px 32px;position:relative;overflow:hidden;animation:glowPulse 5s ease-in-out infinite;">
+
+          <!-- Rainbow top bar -->
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#2563EB,#7C3AED,#F97316,#2563EB);background-size:200%;animation:gridScroll 4s linear infinite;"></div>
+
+          <!-- LOADING OVERLAY -->
+          <div id="loading-overlay" style="display:none;position:absolute;inset:0;background:rgba(8,14,28,0.9);backdrop-filter:blur(10px);z-index:50;flex-direction:column;align-items:center;justify-content:center;border-radius:24px;gap:16px;">
+            <div style="width:60px;height:60px;border:3px solid rgba(37,99,235,0.22);border-top-color:#2563EB;border-radius:50%;animation:spinR 0.8s linear infinite;"></div>
+            <p id="ls-loading-txt" style="color:#93C5FD;font-weight:700;font-size:16px;margin:0;">جاري التحقق من الهوية...</p>
+            <p id="ls-verify-txt" style="color:rgba(255,255,255,0.32);font-size:12px;margin:0;">يرجى الانتظار</p>
+          </div>
+
+          <!-- SUCCESS OVERLAY -->
+          <div id="success-overlay" style="display:none;position:absolute;inset:0;background:rgba(8,14,28,0.93);backdrop-filter:blur(10px);z-index:50;flex-direction:column;align-items:center;justify-content:center;border-radius:24px;text-align:center;padding:32px;gap:14px;">
+            <div style="width:72px;height:72px;border-radius:50%;background:rgba(16,185,129,0.18);border:2px solid #10B981;display:flex;align-items:center;justify-content:center;">
+              <i class="fas fa-check" style="color:#10B981;font-size:30px;"></i>
+            </div>
+            <h3 id="ls-succ-t" style="color:#fff;font-weight:900;font-size:22px;margin:0;">مرحباً بك!</h3>
+            <p id="ls-succ-s" style="color:rgba(255,255,255,0.45);font-size:13px;margin:0;">تم تسجيل الدخول بنجاح</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <span style="font-size:12px;color:#10B981;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);padding:4px 14px;border-radius:20px;">admin</span>
+              <span id="ls-role" style="font-size:12px;color:#60A5FA;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);padding:4px 14px;border-radius:20px;">مدير النظام</span>
+            </div>
+          </div>
+
+          <!-- LOGO + TITLE -->
+          <div style="text-align:center;margin-bottom:22px;">
+            <div style="width:110px;height:110px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;animation:logoBreath 4s ease-in-out infinite;">
+              <div style="position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center;">
+                <div style="position:absolute;left:0;top:5%;width:18px;height:90%;border:3px solid rgba(149,163,184,0.6);border-right:none;border-radius:50% 0 0 50%;"></div>
+                <div style="position:absolute;right:0;top:5%;width:18px;height:90%;border:3px solid rgba(149,163,184,0.6);border-left:none;border-radius:0 50% 50% 0;"></div>
+                <div style="width:72px;height:72px;border-radius:10px;background:#fff;box-shadow:0 6px 28px rgba(37,99,235,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                  <img src="data:image/png;base64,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" alt="Tania" style="width:68px;height:68px;object-fit:contain;">
+                </div>
+              </div>
+            </div>
+            <h2 id="ls-pname" style="font-size:16px;font-weight:800;color:#fff;margin:0 0 5px;line-height:1.3;">مستودعات قطع الغيار</h2>
+            <p style="font-size:11.5px;color:rgba(255,255,255,0.38);margin:0;letter-spacing:0.4px;">Warehouse Command Center</p>
+          </div>
+
+          <!-- SECURE BANNER -->
+          <div style="background:rgba(37,99,235,0.09);border:1px solid rgba(37,99,235,0.2);border-radius:10px;padding:9px 13px;margin-bottom:20px;display:flex;align-items:center;gap:9px;">
+            <i class="fas fa-shield-halved" style="color:#60A5FA;font-size:13px;flex-shrink:0;"></i>
+            <span id="ls-secure" style="font-size:12px;color:#93C5FD;font-weight:500;">—</span>
+          </div>
+
+          <!-- FORM ERROR -->
+          <div id="form-err-box" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.28);border-radius:10px;padding:10px 13px;margin-bottom:14px;align-items:center;gap:9px;">
+            <i class="fas fa-triangle-exclamation" style="color:#F87171;font-size:13px;flex-shrink:0;"></i>
+            <span id="form-err-msg" style="font-size:12.5px;color:#FCA5A5;font-weight:500;"></span>
+          </div>
+
+          <!-- BLOCKED ALERT -->
+          <div id="blocked-box" style="display:none;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+              <i class="fas fa-lock" style="color:#F87171;"></i>
+              <span id="blocked-t" style="font-size:13px;color:#FCA5A5;font-weight:700;">الحساب موقوف مؤقتاً</span>
+            </div>
+            <p id="blocked-m" style="font-size:11.5px;color:rgba(252,165,165,0.65);margin:0;">تجاوزت الحد المسموح به من المحاولات. حاول بعد 30 دقيقة.</p>
+          </div>
+
+          <!-- USERNAME -->
+          <div style="margin-bottom:15px;">
+            <label style="display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,0.6);margin-bottom:7px;">
+              <i class="fas fa-user" style="color:#60A5FA;font-size:11px;margin-inline-end:6px;"></i><span id="ls-ulbl">اسم المستخدم</span>
+            </label>
+            <div style="position:relative;">
+              <input type="text" id="wms-user-inp" class="wms-input" placeholder="أدخل اسم المستخدم" onkeydown="if(event.key==='Enter')doLogin()" autocomplete="username">
+              <i id="user-ok-icon" class="fas fa-circle-check" style="display:none;position:absolute;top:50%;inset-inline-end:14px;transform:translateY(-50%);color:#10B981;font-size:14px;pointer-events:none;"></i>
+            </div>
+            <p id="user-err" style="display:none;font-size:11px;color:#F87171;margin:5px 0 0;"><i class="fas fa-circle-exclamation" style="font-size:10px;"></i> <span id="user-err-msg"></span></p>
+          </div>
+
+          <!-- PASSWORD -->
+          <div style="margin-bottom:8px;">
+            <label style="display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,0.6);margin-bottom:7px;">
+              <i class="fas fa-lock" style="color:#60A5FA;font-size:11px;margin-inline-end:6px;"></i><span id="ls-plbl">كلمة المرور</span>
+            </label>
+            <div style="position:relative;">
+              <input type="password" id="wms-pass-inp" class="wms-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" autocomplete="current-password">
+              <button onclick="toggleLoginPwd()" style="position:absolute;top:50%;inset-inline-end:14px;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.4);padding:4px;font-size:14px;transition:color 0.2s;line-height:1;">
+                <i id="eye-icon" class="fas fa-eye fa-fw"></i>
+              </button>
+            </div>
+            <p id="pwd-err" style="display:none;font-size:11px;color:#F87171;margin:5px 0 0;"><i class="fas fa-circle-exclamation" style="font-size:10px;"></i> <span id="pwd-err-msg"></span></p>
+          </div>
+
+          <!-- REMEMBER + FORGOT -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;color:rgba(255,255,255,0.5);font-weight:500;user-select:none;">
+              <input type="checkbox" id="remember-me" checked style="width:15px;height:15px;margin:0;cursor:pointer;accent-color:#2563EB;">
+              <span id="ls-rem">تذكرني</span>
+            </label>
+            <a href="#" onclick="event.preventDefault();alert(loginLang==='ar'?'يرجى التواصل مع مدير النظام لإعادة تعيين كلمة المرور.':'Please contact your system administrator to reset your password.')" style="font-size:12px;color:#60A5FA;text-decoration:none;font-weight:600;"><span id="ls-fgt">نسيت كلمة المرور؟</span></a>
+          </div>
+
+          <!-- ATTEMPTS WARNING -->
+          <div id="attempts-warn" style="display:none;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.22);border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:11.5px;color:#FCD34D;display:none;align-items:center;gap:7px;">
+            <i class="fas fa-triangle-exclamation"></i> <span id="attempts-msg"></span>
+          </div>
+
+          <!-- LOGIN BUTTON -->
+          <button class="btn-login" id="login-btn" onclick="doLogin()">
+            <i class="fas fa-arrow-right-to-bracket" style="margin-inline-end:8px;" id="login-btn-icon"></i>
+            <span id="login-btn-txt">تسجيل الدخول</span>
+          </button>
+
+          <!-- TEMP DIRECT ENTRY (development only) -->
+          <button type="button" id="direct-login-btn" onclick="directLogin()"
+            style="width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px dashed rgba(245,158,11,0.55);background:rgba(245,158,11,0.10);color:#FCD34D;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;">
+            <i class="fas fa-bolt"></i>
+            <span><span data-en="Direct sign-in (temporary — under development)" data-ar="دخول مباشر (مؤقت — تحت التطوير)" data-ls="1">دخول مباشر (مؤقت — تحت التطوير)</span></span>
+          </button>
+
+          <!-- DIVIDER -->
+          <div style="display:flex;align-items:center;gap:12px;margin:16px 0;opacity:0.3;">
+            <div style="flex:1;height:1px;background:rgba(255,255,255,0.3);"></div>
+            <span id="ls-or" style="font-size:11px;color:rgba(255,255,255,0.6);">أو</span>
+            <div style="flex:1;height:1px;background:rgba(255,255,255,0.3);"></div>
+          </div>
+
+          <!-- ALT AUTH -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px;">
+            <button style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.11);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all 0.25s;font-family:inherit;"
+              onmouseover="this.style.borderColor='rgba(129,140,248,0.4)';this.style.background='rgba(99,102,241,0.12)'"
+              onmouseout="this.style.borderColor='rgba(255,255,255,0.11)';this.style.background='rgba(255,255,255,0.04)'">
+              <i class="fab fa-microsoft" style="color:#818CF8;font-size:14px;"></i> Active Directory
+            </button>
+            <button style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.11);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all 0.25s;font-family:inherit;"
+              onmouseover="this.style.borderColor='rgba(96,165,250,0.4)';this.style.background='rgba(37,99,235,0.12)'"
+              onmouseout="this.style.borderColor='rgba(255,255,255,0.11)';this.style.background='rgba(255,255,255,0.04)'">
+              <i class="fas fa-cube" style="color:#60A5FA;font-size:14px;"></i> SAP SSO
+            </button>
+          </div>
+
+          <!-- SECURITY BADGES -->
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,0.09);border:1px solid rgba(16,185,129,0.18);border-radius:20px;padding:4px 11px;">
+              <span style="width:6px;height:6px;border-radius:50%;background:#10B981;animation:blink 2s infinite;display:inline-block;"></span>
+              <span style="font-size:10.5px;color:#6EE7B7;font-weight:700;">SSL 256-bit</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(37,99,235,0.09);border:1px solid rgba(37,99,235,0.18);border-radius:20px;padding:4px 11px;">
+              <i class="fas fa-shield-halved" style="color:#60A5FA;font-size:10px;"></i>
+              <span style="font-size:10.5px;color:#93C5FD;font-weight:700;">ISO 27001</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(139,92,246,0.09);border:1px solid rgba(139,92,246,0.18);border-radius:20px;padding:4px 11px;">
+              <i class="fas fa-key" style="color:#A78BFA;font-size:10px;"></i>
+              <span style="font-size:10.5px;color:#C4B5FD;font-weight:700;">MFA Ready</span>
+            </div>
+          </div>
+
+          <!-- DEMO HINT -->
+          <div style="background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.16);border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:11px;color:rgba(251,146,60,0.75);text-align:center;">
+            <i class="fas fa-circle-info" style="margin-inline-end:5px;"></i><span id="ls-demo">للتجربة: اسم المستخدم: admin — كلمة المرور: admin123</span>
+          </div>
+
+          <!-- LANG SWITCH -->
+          <div style="text-align:center;">
+            <button onclick="toggleLoginLang()" style="background:none;border:none;cursor:pointer;font-size:12px;color:rgba(255,255,255,0.35);font-family:inherit;font-weight:700;transition:color 0.2s;padding:0;">
+              <i class="fas fa-globe" style="margin-inline-end:5px;"></i><span id="ls-lang">🌐 Switch to English</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="position:relative;z-index:10;text-align:center;padding:13px 20px;border-top:1px solid rgba(255,255,255,0.055);">
+      <p style="font-size:11.5px;color:rgba(255,255,255,0.25);margin:0;font-weight:500;">
+        © 2026 <span id="ls-fname">منصة إدارة مستودعات قطع الغيار</span> &nbsp;·&nbsp; Version 1.0.0 &nbsp;·&nbsp;
+        <span style="color:#10B981;font-size:9px;">●</span> <span id="ls-sys">جميع الأنظمة تعمل بشكل طبيعي</span>
+      </p>
+    </div>
   </div>
-  <div class="bar" id="bar"><i id="bari"></i></div>
-  <div class="msg" id="msg" role="status" aria-live="polite"></div>
-  <div class="foot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>اتصال مشفّر · المنصة لا تُحمَّل إلا بعد التحقق من الحساب</div>
-</main>
+</div>
 <script>
+
+/* === LOGIN STATE === */
+var loginLang = 'ar';
+var loginAttempts = 0;
+var loginShowPwd = false;
+var loginLoading = false;
+
+var LT_TARGETS = {c1:0,c2:0,c3:0,c4:0,c5:0,c6:0};
+var LT_fmt = function(n){return n>=1000?(n/1000).toFixed(1)+'K':String(n);};
+
+/* REAL login stats — computed from the live database, no demo numbers */
+function computeLoginStats(){
+  try {
+    var locs = (typeof DB !== 'undefined' && DB.locs) ? DB.locs : [];
+    var skus = {}, avail = {}, reserved = 0, whs = {};
+    locs.forEach(function(l){
+      if (l.mat) skus[l.mat] = 1;
+      if (l.mat && (l.qty||0) > 0) avail[l.mat] = 1;
+      if (String(l.st||'').toLowerCase() === 'reserved') reserved++;
+      if (l.id) whs[String(l.id).split('-')[0]] = 1;
+    });
+    var users = 1;
+    try { var u = JSON.parse(localStorage.getItem('tania_users')||'null'); if (Array.isArray(u) && u.length) users = u.filter(function(x){return x.active;}).length; } catch(e){}
+    LT_TARGETS = {
+      c1: Object.keys(skus).length,
+      c2: Object.keys(avail).length,
+      c3: reserved,
+      c4: Object.keys(whs).length,
+      c5: users,
+      c6: (typeof DB !== 'undefined' && DB.audit) ? DB.audit.length : 0
+    };
+  } catch(e){}
+}
+
+/* Animate login stat counters (starts after the data is loaded) */
+(function(){
+  function startAnim(){
+    computeLoginStats();
+    var dur=1600, start=Date.now();
+    function tick(){
+      var p=Math.min((Date.now()-start)/dur,1);
+      var e=1-Math.pow(1-p,3);
+      var ids=['sc1','sc2','sc3','sc4','sc5','sc6'];
+      var keys=['c1','c2','c3','c4','c5','c6'];
+      for(var i=0;i<ids.length;i++){
+        var el=document.getElementById(ids[i]);
+        if(el) el.textContent=LT_fmt(Math.floor(LT_TARGETS[keys[i]]*e));
+      }
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if (document.readyState !== 'loading') setTimeout(startAnim, 80);
+  else document.addEventListener('DOMContentLoaded', function(){ setTimeout(startAnim, 80); });
+})();
+
+/* truthful security line + SSL badge (computed from the real protocol) */
+(function(){
+  function applySecure(){
+    try {
+      var L = LS_LABELS[loginLang] || LS_LABELS.ar;
+      var el = document.getElementById('ls-secure');
+      if (el) { el.textContent = L.secure; if (location.protocol !== 'https:') el.style.color = '#FCD34D'; }
+      var sb = document.getElementById('ls-ssl-badge');
+      if (sb) sb.textContent = location.protocol === 'https:' ? 'HTTPS/TLS' : (loginLang==='ar' ? 'بدون تشفير' : 'No TLS');
+    } catch(e){}
+  }
+  if (document.readyState !== 'loading') setTimeout(applySecure, 60);
+  else document.addEventListener('DOMContentLoaded', function(){ setTimeout(applySecure, 60); });
+})();
+
+/* admin-controlled: hide/show the temporary direct-login button */
+function applyDirectLoginPerm(){ var b=document.getElementById('direct-login-btn'); if(b) b.style.display=(localStorage.getItem('tania_hide_direct_login')==='1')?'none':''; }
+function toggleDirectLoginPerm(hide){ localStorage.setItem('tania_hide_direct_login', hide?'1':'0'); applyDirectLoginPerm(); if(typeof notify==='function') notify(hide?T('Direct-login button hidden','تم إخفاء زر الدخول المباشر'):T('Direct-login button shown','تم إظهار زر الدخول المباشر'),'ok'); }
+(function(){ if (document.readyState !== 'loading') setTimeout(applyDirectLoginPerm, 60); else document.addEventListener('DOMContentLoaded', function(){ setTimeout(applyDirectLoginPerm, 60); }); })();
+
+/* Language labels */
+var LS_LABELS = {
+  ar:{
+    online:'النظام يعمل • وضع محلي (بيانات داخل المتصفح)',
+    t1:'منصة إدارة', t2:'مستودعات قطع الغيار',
+    desc:'نظام متكامل لإدارة وتتبع قطع الغيار في المستودعات — واجهة تكامل SAP S/4HANA (وضع محاكاة).',
+    int:'التكاملات المدعومة:',
+    pname:'مستودعات قطع الغيار',
+    secure:(location.protocol==='https:' ? 'اتصال مشفر عبر HTTPS' : 'اتصال محلي غير مشفر — افتح عبر HTTPS للتشفير'),
+    ulbl:'اسم المستخدم', uph:'أدخل اسم المستخدم',
+    plbl:'كلمة المرور',
+    rem:'تذكرني', fgt:'نسيت كلمة المرور؟',
+    btn:'تسجيل الدخول',
+    loadTxt:'جاري التحقق من الهوية...',
+    verTxt:'يرجى الانتظار',
+    or:'أو',
+    demo:'للتجربة: اسم المستخدم: admin — كلمة المرور: admin123',
+    lang:'🌐 Switch to English',
+    fname:'منصة إدارة مستودعات قطع الغيار',
+    sys:'جميع الأنظمة تعمل بشكل طبيعي',
+    sl1:'إجمالي الأصناف',sl2:'الأصناف المتاحة',sl3:'الأصناف المحجوزة',
+    sl4:'المستودعات النشطة',sl5:'المستخدمين النشطين',sl6:'عمليات اليوم',
+    blockedT:'الحساب موقوف مؤقتاً',
+    blockedM:'تجاوزت الحد المسموح به من المحاولات. حاول بعد 30 دقيقة.',
+    succT:'مرحباً بك!', succS:'تم تسجيل الدخول بنجاح', role:'مدير النظام',
+    errUser:'اسم المستخدم مطلوب', errPwd:'كلمة المرور مطلوبة',
+    errPwdLen:'الحد الأدنى 6 أحرف', errForm:'اسم المستخدم أو كلمة المرور غير صحيحة'
+  },
+  en:{
+    online:'System Online • Local mode (in-browser data)',
+    t1:'Spare Parts', t2:'Warehouse Command Center',
+    desc:'Enterprise-grade system for managing and tracking spare parts inventory — SAP S/4HANA integration interface (simulation mode).',
+    int:'Supported Integrations:',
+    pname:'Spare Parts Warehouse',
+    secure:(location.protocol==='https:' ? 'Encrypted connection over HTTPS' : 'Local unencrypted connection — open via HTTPS to encrypt'),
+    ulbl:'Username', uph:'Enter your username',
+    plbl:'Password',
+    rem:'Remember me', fgt:'Forgot password?',
+    btn:'Sign In',
+    loadTxt:'Authenticating...',
+    verTxt:'Please wait',
+    or:'or',
+    demo:'Demo: username: admin | password: admin123',
+    lang:'🌐 التبديل للعربية',
+    fname:'Spare Parts Warehouse Management Platform',
+    sys:'All Systems Operational',
+    sl1:'Total Items',sl2:'Available',sl3:'Reserved',
+    sl4:'Active Warehouses',sl5:'Active Users',sl6:"Today's Operations",
+    blockedT:'Account Temporarily Locked',
+    blockedM:'Max attempts exceeded. Please try again after 30 minutes.',
+    succT:'Welcome Back!', succS:'You have signed in successfully', role:'System Admin',
+    errUser:'Username is required', errPwd:'Password is required',
+    errPwdLen:'Minimum 6 characters', errForm:'Invalid username or password'
+  }
+};
+
+function updateLoginLabels(){
+  var l=LS_LABELS[loginLang];
+  var ar=loginLang==='ar';
+  var root=document.getElementById('html-root');
+  if(root){root.setAttribute('lang',loginLang);root.setAttribute('dir',ar?'rtl':'ltr');}
+  var inner=document.getElementById('ls-inner');
+  if(inner) inner.setAttribute('dir',ar?'rtl':'ltr');
+  function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+  set('ls-online',l.online); set('ls-t1',l.t1); set('ls-t2',l.t2);
+  set('ls-desc',l.desc); set('ls-int',l.int); set('ls-pname',l.pname);
+  set('ls-secure',l.secure); set('ls-ulbl',l.ulbl); set('ls-plbl',l.plbl);
+  set('ls-rem',l.rem); set('ls-fgt',l.fgt); set('login-btn-txt',l.btn);
+  set('ls-loading-txt',l.loadTxt); set('ls-verify-txt',l.verTxt);
+  set('ls-or',l.or); set('ls-demo',l.demo); set('ls-lang',l.lang);
+  set('ls-fname',l.fname); set('ls-sys',l.sys);
+  set('sl1',l.sl1);set('sl2',l.sl2);set('sl3',l.sl3);
+  set('sl4',l.sl4);set('sl5',l.sl5);set('sl6',l.sl6);
+  set('ls-succ-t',l.succT); set('ls-succ-s',l.succS); set('ls-role',l.role);
+  set('blocked-t',l.blockedT); set('blocked-m',l.blockedM);
+  var uph=document.getElementById('wms-user-inp');
+  if(uph) uph.placeholder=l.uph;
+  document.querySelectorAll('[data-ls]').forEach(function(e){ var v=e.getAttribute('data-'+loginLang); if(v) e.textContent=v; });
+  var _sb=document.getElementById('ls-ssl-badge'); if(_sb&&location.protocol!=='https:') _sb.textContent=(loginLang==='ar'?'بدون تشفير':'No TLS');
+}
+
+function toggleLoginLang(){
+  loginLang=(loginLang==='ar')?'en':'ar';
+  updateLoginLabels();
+}
+
+function toggleLoginPwd(){
+  loginShowPwd=!loginShowPwd;
+  var inp=document.getElementById('wms-pass-inp');
+  var ico=document.getElementById('eye-icon');
+  if(inp) inp.type=loginShowPwd?'text':'password';
+  if(ico){ico.className=loginShowPwd?'fas fa-eye-slash fa-fw':'fas fa-eye fa-fw';}
+}
+
+function clearLoginErrors(){
+  var ids=['form-err-box','user-err','pwd-err','attempts-warn'];
+  ids.forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});
+  var ui=document.getElementById('wms-user-inp');
+  var pi=document.getElementById('wms-pass-inp');
+  if(ui) ui.className='wms-input';
+  if(pi) pi.className='wms-input';
+}
+
+function setLoginLoading(on){
+  loginLoading=on;
+  var ov=document.getElementById('loading-overlay');
+  var btn=document.getElementById('login-btn');
+  if(ov) ov.style.display=on?'flex':'none';
+  if(btn) btn.disabled=on;
+}
+
+function doLogin(){
+  if(loginAttempts>=5) return;
+  clearLoginErrors();
+  var l=LS_LABELS[loginLang];
+  var username=(document.getElementById('wms-user-inp').value||'').trim();
+  var password=document.getElementById('wms-pass-inp').value||'';
+  var valid=true;
+  if(!username){
+    document.getElementById('wms-user-inp').className='wms-input inp-err';
+    document.getElementById('user-err-msg').textContent=l.errUser;
+    document.getElementById('user-err').style.display='flex';
+    valid=false;
+  } else {
+    document.getElementById('wms-user-inp').className='wms-input inp-ok';
+    document.getElementById('user-ok-icon').style.display='block';
+  }
+  if(!password){
+    document.getElementById('wms-pass-inp').className='wms-input inp-err';
+    document.getElementById('pwd-err-msg').textContent=l.errPwd;
+    document.getElementById('pwd-err').style.display='flex';
+    valid=false;
+  } else if(password.length<6){
+    document.getElementById('wms-pass-inp').className='wms-input inp-err';
+    document.getElementById('pwd-err-msg').textContent=l.errPwdLen;
+    document.getElementById('pwd-err').style.display='flex';
+    valid=false;
+  }
+  if(!valid) return;
+  var _uname=username.toLowerCase();
+  var _users=(typeof loadAdminUsers==='function')?loadAdminUsers():[{name:'Ali Ismaeil',uname:'admin',role:'Administrator',active:true,pass:'admin123'}];
+  var _match=_users.find(function(u){return String(u.uname).toLowerCase()===_uname;});
+  var ok=false;
+  if(_match && _match.active!==false && (_match.pass||'admin123')===password){
+    ok=true;
+    try{ localStorage.setItem('tania_current_user', JSON.stringify(_match)); }catch(e){}
+    try{ localStorage.setItem('tania_current_role', _match.role); }catch(e){}
+  }
+  finishLogin(ok, l);
+}
+
+/* TEMPORARY — direct entry without password (remove before production release) */
+function directLogin(){
+  try{
+    var _du=(typeof loadAdminUsers==='function')?loadAdminUsers():null;
+    var _u0=_du&&_du.find(function(x){return x.active!==false;});
+    if(_u0){ localStorage.setItem('tania_current_user',JSON.stringify(_u0)); localStorage.setItem('tania_current_role',_u0.role); }
+  }catch(e){}
+  var sov=document.getElementById('success-overlay');
+  if(sov) sov.style.display='flex';
+  setTimeout(function(){
+    document.getElementById('login-screen').classList.add('hidden');
+    var app=document.getElementById('main-app');
+    app.classList.add('visible');
+    if(typeof mainAppInit==='function') mainAppInit(loginLang);
+  },80);
+}
+
+function finishLogin(ok, l){
+  if(ok){
+      var sov=document.getElementById('success-overlay');
+      if(sov) sov.style.display='flex';
+      setTimeout(function(){
+        /* Hide login */
+        document.getElementById('login-screen').classList.add('hidden');
+        /* Show main app */
+        var app=document.getElementById('main-app');
+        app.classList.add('visible');
+        /* Run main app initialization now that it's visible */
+        if(typeof mainAppInit==='function') mainAppInit(loginLang);
+      },80);
+    } else {
+      loginAttempts++;
+      setLoginLoading(false);
+      if(loginAttempts>=5){
+        document.getElementById('blocked-box').style.display='block';
+        document.getElementById('login-btn').disabled=true;
+      } else {
+        document.getElementById('form-err-box').style.display='flex';
+        document.getElementById('form-err-msg').textContent=l.errForm;
+        document.getElementById('wms-user-inp').className='wms-input inp-err';
+        document.getElementById('wms-pass-inp').className='wms-input inp-err';
+        if(loginAttempts>1){
+          var l2=LS_LABELS[loginLang];
+          var msg=loginLang==='ar'?('تحذير: محاولة '+loginAttempts+' من 5 — الحساب سيُغلق بعد الوصول للحد')
+            :('Warning: Attempt '+loginAttempts+' of 5 — Account locks after limit');
+          document.getElementById('attempts-msg').textContent=msg;
+          document.getElementById('attempts-warn').style.display='flex';
+        }
+      }
+    }
+}
+
+</script>
+<script>
+/* ===== Tania WMS — login gate: the platform itself is NOT in this page.
+   It is downloaded from a private Supabase bucket only after the account is verified. ===== */
 (function () {
   'use strict';
   var URL0 = 'https://ummyhqpyzjxlaicxfkmp.supabase.co', KEY = 'sb_publishable_dGWPxZFBlTDsfHDTJyvNQA_ZGQfJknQ';
   var SKEY = 'tania_sb_session', DOMAIN = 'tania-wms.local', BUCKET = 'app', OBJ = 'tania-wms.html.gz';
   var ADMIN = location.hash === '#admin';
   var $ = function (id) { return document.getElementById(id); };
-  function msg(t, ok) { $('msg').textContent = t || ''; $('msg').className = 'msg' + (ok ? ' ok' : ''); }
-  function bar(p) { $('bar').style.display = p == null ? 'none' : 'block'; $('bari').style.width = (p || 0) + '%'; }
-  function busy(on) { $('go').disabled = on; $('u').disabled = on; $('p').disabled = on; }
+  var ar = function () { return loginLang === 'ar'; };
+  var tx = function (a, e) { return ar() ? a : e; };
+
+  /* truthful labels for live cloud operation */
+  LS_LABELS.ar.online = 'النظام يعمل • متصل بالسحابة (Supabase)'; LS_LABELS.en.online = 'System online • Cloud (Supabase)';
+  LS_LABELS.ar.desc = 'نظام متكامل لإدارة وتتبع قطع الغيار في المستودعات — البيانات مشتركة بين كل الأجهزة.';
+  LS_LABELS.en.desc = 'Enterprise system for managing and tracking spare parts — data shared by every device.';
+  LS_LABELS.ar.ulbl = 'البريد أو اسم المستخدم'; LS_LABELS.en.ulbl = 'Email or username';
+  LS_LABELS.ar.errForm = 'البريد/اسم المستخدم أو كلمة المرور غير صحيحة'; LS_LABELS.en.errForm = 'Wrong email/username or password';
+  var ds = $('ls-datasrc'); if (ds) { var sp = ds.querySelector('span') || ds; sp.setAttribute('data-ar', '● تشغيل فعلي'); sp.setAttribute('data-en', '● Live'); sp.textContent = '● تشغيل فعلي'; }
+  var _upd = window.updateLoginLabels;
+  window.updateLoginLabels = function () { _upd(); var s = ds && (ds.querySelector('span') || ds); if (s) s.textContent = s.getAttribute(ar() ? 'data-ar' : 'data-en'); var u = $('wms-user-inp'); if (u) u.placeholder = tx('أدخل البريد أو اسم المستخدم', 'Enter email or username'); };
+  ['direct-login-btn'].forEach(function (id) { var e = $(id); if (e) e.style.display = 'none'; });
+  var demo = $('ls-demo'); if (demo && demo.parentNode) demo.parentNode.style.display = 'none';
+  var fgt = $('ls-fgt'); if (fgt) { var a = fgt.closest('a') || fgt; a.addEventListener('click', function (e) { e.preventDefault(); alert(tx('لاستعادة كلمة المرور راجع مدير النظام', 'To reset your password, ask the administrator')); }); }
+  window.computeLoginStats = function () { LT_TARGETS = { c1: 0, c2: 0, c3: 0, c4: 0, c5: 0, c6: 0 }; };
+  setTimeout(function () { ['sc1', 'sc2', 'sc3', 'sc4', 'sc5', 'sc6'].forEach(function (id) { var e = $(id); if (e) e.textContent = '—'; }); }, 1900);
+  window.directLogin = function () {};
+  try { updateLoginLabels(); } catch (e) {}
+
+  /* ---------- helpers ---------- */
   function load() { try { var s = JSON.parse(localStorage.getItem(SKEY) || 'null'); return s && s.refresh_token ? s : null; } catch (e) { return null; } }
   function save(s) { try { if (s) localStorage.setItem(SKEY, JSON.stringify(s)); else localStorage.removeItem(SKEY); } catch (e) {} }
   function fromAuth(j, old) { return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at ? j.expires_at * 1000 : Date.now() + (j.expires_in || 3600) * 1000, user: { id: (j.user && j.user.id) || (old && old.user.id), email: (j.user && j.user.email) || (old && old.user.email) }, prof: old ? old.prof : null }; }
@@ -73,14 +776,14 @@
       });
   }
   function errText(e) {
-    if (e.net) return 'لا يوجد اتصال بالسحابة — تحقق من الإنترنت';
-    if (e.code === 'invalid_credentials') return 'البريد/اسم المستخدم أو كلمة المرور غير صحيحة';
-    if (e.status === 429) return 'محاولات كثيرة — انتظر قليلاً ثم أعد المحاولة';
-    if (e.code === 'gate/inactive') return 'هذا الحساب موقوف أو ليس له صلاحية — راجع مدير النظام';
-    if (e.code === 'gate/no-app') return 'لم تُرفع نسخة المنصة بعد — يرفعها المدير من هذا الرابط مع ‎#admin';
-    return 'تعذّر الدخول: ' + (e.message || e);
+    if (e.net) return tx('لا يوجد اتصال بالسحابة — تحقق من الإنترنت', 'No connection to the cloud — check the internet');
+    if (e.status === 429) return tx('محاولات كثيرة — انتظر قليلاً ثم أعد المحاولة', 'Too many attempts — wait a moment');
+    if (e.code === 'gate/inactive') return tx('هذا الحساب موقوف أو ليس له صلاحية — راجع مدير النظام', 'This account is stopped or has no access — ask the administrator');
+    if (e.code === 'gate/no-app') return tx('لم تُرفع نسخة المنصة بعد — يرفعها المدير من هذا الرابط مع ‎#admin', 'The platform has not been published yet — the administrator publishes it from this link with #admin');
+    return tx('تعذّر الدخول: ', 'Sign-in failed: ') + (e.message || e);
   }
-  /* session: reuse, refresh, or sign in */
+  function showErr(t) { var b = $('form-err-box'), m = $('form-err-msg'); if (b) b.style.display = 'flex'; if (m) m.textContent = t; }
+  function loading(on, t) { setLoginLoading(on); var x = $('ls-loading-txt'); if (x && t) x.textContent = t; }
   function token(s) {
     if (s.expires_at - Date.now() > 120000) return Promise.resolve(s);
     return api('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh_token }).then(function (r) { return r.json(); })
@@ -90,15 +793,13 @@
     return api('GET', '/rest/v1/profiles?select=uname,name,role,active&id=eq.' + encodeURIComponent(s.user.id), undefined, s.access_token).then(function (r) { return r.json(); })
       .then(function (a) { var p = a && a[0]; if (!p || p.active !== true) { var e = new Error('inactive'); e.code = 'gate/inactive'; throw e; } s.prof = { uid: s.user.id, uname: p.uname, name: p.name, role: p.role, active: true }; save(s); return s; });
   }
-  /* local copy of the platform (downloaded again only when the administrator publishes a new version) */
   function idb() { return new Promise(function (res, rej) { var q = indexedDB.open('tania-gate', 1); q.onupgradeneeded = function () { q.result.createObjectStore('app'); }; q.onsuccess = function () { res(q.result); }; q.onerror = function () { rej(q.error); }; }); }
   function cacheGet() { return idb().then(function (db) { return new Promise(function (res) { var r = db.transaction('app').objectStore('app').get('cur'); r.onsuccess = function () { res(r.result || null); }; r.onerror = function () { res(null); }; }); }).catch(function () { return null; }); }
   function cachePut(v) { return idb().then(function (db) { return new Promise(function (res) { var t = db.transaction('app', 'readwrite'); t.objectStore('app').put(v, 'cur'); t.oncomplete = res; t.onerror = res; }); }).catch(function () {}); }
   function gunzip(buf) {
     var u = new Uint8Array(buf);
     if (!(u[0] === 0x1f && u[1] === 0x8b)) return Promise.resolve(new TextDecoder().decode(u));
-    var ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
-    return new Response(ds).text();
+    return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   }
   function fetchApp(s) {
     return api('GET', '/rest/v1/wms_meta?select=data&id=eq.app', undefined, s.access_token).then(function (r) { return r.json(); }).then(function (a) {
@@ -106,74 +807,93 @@
       if (!m || !m.ver) { var e = new Error('no app'); e.code = 'gate/no-app'; throw e; }
       return cacheGet().then(function (c) {
         if (c && c.ver === m.ver && c.html) return c.html;
-        msg('جارٍ تحميل المنصة…', true); bar(5);
+        loading(true, tx('جارٍ تحميل المنصة…', 'Loading the platform…'));
         return api('GET', '/storage/v1/object/authenticated/' + BUCKET + '/' + (m.path || OBJ) + '?v=' + encodeURIComponent(m.ver), undefined, s.access_token).then(function (r) {
           var total = +r.headers.get('content-length') || m.bytes || 0, got = 0, rd = r.body && r.body.getReader ? r.body.getReader() : null, parts = [];
           if (!rd) return r.arrayBuffer();
-          var pump = function () { return rd.read().then(function (x) { if (x.done) return new Blob(parts).arrayBuffer(); parts.push(x.value); got += x.value.length; if (total) bar(Math.min(95, 5 + got / total * 90)); return pump(); }); };
+          var pump = function () { return rd.read().then(function (x) { if (x.done) return new Blob(parts).arrayBuffer(); parts.push(x.value); got += x.value.length; if (total) loading(true, tx('جارٍ تحميل المنصة… ', 'Loading the platform… ') + Math.min(99, Math.round(got / total * 100)) + '%'); return pump(); }); };
           return pump();
         }).then(gunzip).then(function (html) {
-          if (html.indexOf('tania-supabase') < 0) throw new Error('الملف المحمّل ليس نسخة صحيحة من المنصة');
+          if (html.indexOf('tania-supabase') < 0) throw new Error(tx('الملف المحمّل ليس نسخة صحيحة من المنصة', 'The downloaded file is not a valid platform version'));
           return cachePut({ ver: m.ver, html: html }).then(function () { return html; });
         });
       });
     });
   }
   function enter(html) {
-    bar(100);
+    var sov = $('success-overlay'); if (sov) sov.style.display = 'flex';
     try { sessionStorage.setItem('tania_gate', '1'); } catch (e) {}
-    setTimeout(function () { document.open(); document.write(html); document.close(); }, 30);
+    setTimeout(function () { document.open(); document.write(html); document.close(); }, 350);
   }
   function run(s) {
     return token(s).then(profile).then(function (s2) {
-      if (ADMIN) return admin(s2);
+      if (ADMIN) { loading(false); return admin(s2); }
       return fetchApp(s2).then(enter);
     });
   }
-  /* administrator: publish a new version of the platform */
+
+  /* ---------- administrator: publish a new version ---------- */
   function admin(s) {
-    $('f').classList.add('hide'); $('adm').classList.remove('hide'); bar(null);
-    if (s.prof.role !== 'Administrator') { $('up').disabled = true; $('file').disabled = true; msg('رفع النسخ للمدير فقط'); }
-    else msg('مرحباً ' + (s.prof.name || s.prof.uname) + ' — اختر ملف المنصة الجديد ثم «رفع النسخة»', true);
-    $('open').onclick = function () { location.hash = ''; location.reload(); };
-    $('up').onclick = function () {
-      var f = $('file').files && $('file').files[0];
-      if (!f) { msg('اختر ملف HTML أولاً'); return; }
-      $('up').disabled = true; msg('جارٍ التحقق من الملف…', true); bar(10);
+    var btn = $('login-btn'); if (!btn) return;
+    ['wms-user-inp', 'wms-pass-inp'].forEach(function (id) { var e = $(id); if (e) { var g = e.closest('div[style*="margin-bottom"]') || e.parentNode; g.style.display = 'none'; } });
+    btn.style.display = 'none';
+    var box = document.createElement('div'); box.id = 'gate-adm';
+    box.style.cssText = 'display:flex;flex-direction:column;gap:10px;margin:6px 0 14px';
+    var isAdm = s.prof.role === 'Administrator';
+    box.innerHTML = '<div style="color:#E2E8F0;font-size:14px;font-weight:700">' + tx('نشر نسخة المنصة', 'Publish the platform') + ' — ' + (s.prof.name || s.prof.uname) + '</div>'
+      + '<input id="gate-file" type="file" accept=".html,text/html" class="wms-input" style="padding:10px"' + (isAdm ? '' : ' disabled') + '>'
+      + '<button id="gate-up" type="button" class="btn-login"' + (isAdm ? '' : ' disabled') + '>' + tx('رفع النسخة', 'Upload version') + '</button>'
+      + '<button id="gate-open" type="button" class="btn-login" style="background:linear-gradient(135deg,#0F766E,#14B8A6)">' + tx('فتح المنصة', 'Open the platform') + '</button>'
+      + '<div id="gate-msg" style="font-size:13px;min-height:18px;color:#93C5FD"></div>';
+    btn.parentNode.insertBefore(box, btn);
+    var msg = function (t, bad) { var m = $('gate-msg'); m.textContent = t; m.style.color = bad ? '#FCA5A5' : '#6EE7B7'; };
+    if (!isAdm) msg(tx('رفع النسخ للمدير فقط', 'Only an administrator can publish'), true);
+    $('gate-open').onclick = function () { location.hash = ''; location.reload(); };
+    $('gate-up').onclick = function () {
+      var f = $('gate-file').files && $('gate-file').files[0];
+      if (!f) { msg(tx('اختر ملف المنصة أولاً (Tania_WMS_live.html)', 'Choose the platform file first'), true); return; }
+      $('gate-up').disabled = true; msg(tx('جارٍ التحقق من الملف…', 'Checking the file…'));
       f.text().then(function (t) {
-        if (t.indexOf('tania-supabase') < 0 || t.indexOf('<html') < 0) throw new Error('هذا ليس ملف المنصة (Tania WMS مع Supabase)');
-        msg('جارٍ الضغط…', true); bar(30);
-        var gz = new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'));
-        return new Response(gz).blob().then(function (b) { return { b: b, n: t.length }; });
+        if (t.indexOf('tania-supabase') < 0 || t.indexOf('<html') < 0) throw new Error(tx('هذا ليس ملف المنصة المرتبط بـ Supabase', 'This is not the Supabase platform file'));
+        msg(tx('جارٍ الضغط…', 'Compressing…'));
+        return new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).blob().then(function (b) { return { b: b, n: t.length }; });
       }).then(function (x) {
-        msg('جارٍ الرفع (' + Math.round(x.b.size / 1048576 * 10) / 10 + ' MB)…', true); bar(55);
+        msg(tx('جارٍ الرفع (', 'Uploading (') + (Math.round(x.b.size / 1048576 * 10) / 10) + ' MB)…');
         return token(s).then(function (s2) {
-          return api('POST', '/storage/v1/object/' + BUCKET + '/' + OBJ, new Blob([x.b], { type: 'application/gzip' }), s2.access_token, { 'x-upsert': 'true', 'Content-Type': 'application/gzip', 'Cache-Control': 'no-store' })
-            .then(function () {
-              bar(85);
-              var ver = new Date().toISOString();
-              return api('POST', '/rest/v1/wms_meta?on_conflict=id', [{ id: 'app', data: { ver: ver, path: OBJ, bytes: x.b.size, chars: x.n, by: s2.prof.uname, at: ver } }], s2.access_token, { Prefer: 'resolution=merge-duplicates,return=minimal' }).then(function () { return ver; });
-            });
+          return api('POST', '/storage/v1/object/' + BUCKET + '/' + OBJ, new Blob([x.b], { type: 'application/gzip' }), s2.access_token, { 'x-upsert': 'true', 'Content-Type': 'application/gzip', 'Cache-Control': 'no-store' }).then(function () {
+            var ver = new Date().toISOString();
+            return api('POST', '/rest/v1/wms_meta?on_conflict=id', [{ id: 'app', data: { ver: ver, path: OBJ, bytes: x.b.size, chars: x.n, by: s2.prof.uname, at: ver } }], s2.access_token, { Prefer: 'resolution=merge-duplicates,return=minimal' }).then(function () { return ver; });
+          });
         });
-      }).then(function (ver) { bar(100); msg('✓ تم نشر النسخة الجديدة (' + ver.slice(0, 16).replace('T', ' ') + ') — كل الأجهزة ستحمّلها عند الدخول القادم', true); $('up').disabled = false; })
-        .catch(function (e) { bar(null); msg(e.status ? errText(e) : (e.message || String(e))); $('up').disabled = false; });
+      }).then(function (ver) { msg('✓ ' + tx('تم نشر النسخة (', 'Published (') + ver.slice(0, 16).replace('T', ' ') + tx(') — اضغط «فتح المنصة»', ') — press “Open the platform”')); $('gate-up').disabled = false; })
+        .catch(function (e) { msg(e.status || e.net ? errText(e) : (e.message || String(e)), true); $('gate-up').disabled = false; });
     };
   }
-  $('f').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var id = $('u').value.trim().toLowerCase(), pw = $('p').value;
-    if (!id || !pw) return;
-    var email = id.indexOf('@') >= 0 ? id : id + '@' + DOMAIN;
-    busy(true); msg('جارٍ التحقق…', true);
-    api('POST', '/auth/v1/token?grant_type=password', { email: email, password: pw }).then(function (r) { return r.json(); })
-      .then(function (j) { var s = fromAuth(j); save(s); $('p').value = ''; return run(s); })
-      .catch(function (e) { if (e.code === 'gate/inactive') save(null); busy(false); bar(null); msg(errText(e)); });
-  });
+
+  /* ---------- sign in ---------- */
+  window.doLogin = function () {
+    if (loginAttempts >= 5 || loginLoading) return;
+    clearLoginErrors();
+    var l = LS_LABELS[loginLang], ui = $('wms-user-inp'), pi = $('wms-pass-inp');
+    var id = (ui.value || '').trim().toLowerCase(), pw = pi.value || '', ok = true;
+    if (!id) { ui.className = 'wms-input inp-err'; $('user-err-msg').textContent = l.errUser; $('user-err').style.display = 'flex'; ok = false; }
+    if (!pw) { pi.className = 'wms-input inp-err'; $('pwd-err-msg').textContent = l.errPwd; $('pwd-err').style.display = 'flex'; ok = false; }
+    if (!ok) return;
+    loading(true, l.loadTxt);
+    api('POST', '/auth/v1/token?grant_type=password', { email: id.indexOf('@') >= 0 ? id : id + '@' + DOMAIN, password: pw }).then(function (r) { return r.json(); })
+      .then(function (j) { var s = fromAuth(j); save(s); pi.value = ''; return run(s); })
+      .catch(function (e) {
+        loading(false);
+        if (e.code === 'invalid_credentials') { finishLogin(false, l); return; }
+        if (e.code === 'gate/inactive') save(null);
+        showErr(errText(e));
+      });
+  };
   /* already signed in on this device → straight in */
   var s0 = load();
-  if (s0) { busy(true); msg('جارٍ الدخول…', true); run(s0).catch(function (e) { if (!e.net) save(null); busy(false); bar(null); msg(e.net ? errText(e) : ''); }); }
-  else $('u').focus();
+  if (s0) { loading(true, tx('جارٍ الدخول…', 'Signing in…')); run(s0).catch(function (e) { loading(false); if (!e.net) save(null); if (e.net || e.code === 'gate/no-app') showErr(errText(e)); }); }
 })();
+
 </script>
 </body>
 </html>
