@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Tania WMS</title>
+<style>
+  :root{--b:#1E3A8A;--b2:#2563EB;--t:#0F172A;--m:#64748B;--e:#B91C1C}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#0B1F4D,#1E3A8A 55%,#2563EB);color:var(--t)}
+  .box{width:min(400px,92vw);background:#fff;border-radius:18px;padding:30px 28px;box-shadow:0 25px 60px rgba(0,0,0,.35)}
+  h1{margin:0 0 4px;font-size:22px;color:var(--b)}
+  .sub{margin:0 0 22px;color:var(--m);font-size:13px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+  input{width:100%;padding:11px 12px;border:1.5px solid #CBD5E1;border-radius:10px;font-size:15px;outline:none}
+  input:focus{border-color:var(--b2);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  button{width:100%;margin-top:18px;padding:12px;border:0;border-radius:10px;background:var(--b2);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  .msg{min-height:20px;margin-top:12px;font-size:13px;color:var(--e)}
+  .msg.ok{color:#047857}
+  .bar{height:6px;background:#E2E8F0;border-radius:6px;margin-top:14px;overflow:hidden;display:none}
+  .bar i{display:block;height:100%;width:0;background:var(--b2);transition:width .2s}
+  .foot{margin-top:18px;font-size:11.5px;color:var(--m);display:flex;align-items:center;gap:6px}
+  .hide{display:none}
+  [dir=ltr]{direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<main class="box" id="box">
+  <h1>Tania WMS</h1>
+  <p class="sub">منصة إدارة مستودعات قطع الغيار — الدخول للمصرّح لهم فقط</p>
+  <form id="f" autocomplete="on">
+    <label for="u">البريد الإلكتروني أو اسم المستخدم</label>
+    <input id="u" name="username" autocomplete="username" dir="ltr" required>
+    <label for="p">كلمة المرور</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" dir="ltr" required>
+    <button id="go" type="submit">دخول</button>
+  </form>
+  <div id="adm" class="hide">
+    <label for="file">نسخة جديدة من المنصة (ملف HTML)</label>
+    <input id="file" type="file" accept=".html,text/html">
+    <button id="up" type="button">رفع النسخة</button>
+    <button id="open" type="button" style="background:#0F766E">فتح المنصة</button>
+  </div>
+  <div class="bar" id="bar"><i id="bari"></i></div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <div class="foot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>اتصال مشفّر · المنصة لا تُحمَّل إلا بعد التحقق من الحساب</div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var URL0 = 'https://ummyhqpyzjxlaicxfkmp.supabase.co', KEY = 'sb_publishable_dGWPxZFBlTDsfHDTJyvNQA_ZGQfJknQ';
+  var SKEY = 'tania_sb_session', DOMAIN = 'tania-wms.local', BUCKET = 'app', OBJ = 'tania-wms.html.gz';
+  var ADMIN = location.hash === '#admin';
+  var $ = function (id) { return document.getElementById(id); };
+  function msg(t, ok) { $('msg').textContent = t || ''; $('msg').className = 'msg' + (ok ? ' ok' : ''); }
+  function bar(p) { $('bar').style.display = p == null ? 'none' : 'block'; $('bari').style.width = (p || 0) + '%'; }
+  function busy(on) { $('go').disabled = on; $('u').disabled = on; $('p').disabled = on; }
+  function load() { try { var s = JSON.parse(localStorage.getItem(SKEY) || 'null'); return s && s.refresh_token ? s : null; } catch (e) { return null; } }
+  function save(s) { try { if (s) localStorage.setItem(SKEY, JSON.stringify(s)); else localStorage.removeItem(SKEY); } catch (e) {} }
+  function fromAuth(j, old) { return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at ? j.expires_at * 1000 : Date.now() + (j.expires_in || 3600) * 1000, user: { id: (j.user && j.user.id) || (old && old.user.id), email: (j.user && j.user.email) || (old && old.user.email) }, prof: old ? old.prof : null }; }
+  function api(method, path, body, tok, extra) {
+    var h = { apikey: KEY }; if (tok) h.Authorization = 'Bearer ' + tok;
+    if (body !== undefined && !(body instanceof Blob)) h['Content-Type'] = 'application/json';
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return fetch(URL0 + path, { method: method, headers: h, body: body === undefined ? undefined : (body instanceof Blob ? body : JSON.stringify(body)), cache: 'no-store', credentials: 'omit' })
+      .catch(function () { var e = new Error('net'); e.net = true; throw e; })
+      .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { var j = {}; try { j = JSON.parse(t); } catch (x) {} var e = new Error(j.msg || j.message || ('HTTP ' + r.status)); e.status = r.status; e.code = j.error_code || j.code || ''; throw e; });
+        return r;
+      });
+  }
+  function errText(e) {
+    if (e.net) return 'لا يوجد اتصال بالسحابة — تحقق من الإنترنت';
+    if (e.code === 'invalid_credentials') return 'البريد/اسم المستخدم أو كلمة المرور غير صحيحة';
+    if (e.status === 429) return 'محاولات كثيرة — انتظر قليلاً ثم أعد المحاولة';
+    if (e.code === 'gate/inactive') return 'هذا الحساب موقوف أو ليس له صلاحية — راجع مدير النظام';
+    if (e.code === 'gate/no-app') return 'لم تُرفع نسخة المنصة بعد — يرفعها المدير من هذا الرابط مع ‎#admin';
+    return 'تعذّر الدخول: ' + (e.message || e);
+  }
+  /* session: reuse, refresh, or sign in */
+  function token(s) {
+    if (s.expires_at - Date.now() > 120000) return Promise.resolve(s);
+    return api('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh_token }).then(function (r) { return r.json(); })
+      .then(function (j) { var n = fromAuth(j, s); save(n); return n; });
+  }
+  function profile(s) {
+    return api('GET', '/rest/v1/profiles?select=uname,name,role,active&id=eq.' + encodeURIComponent(s.user.id), undefined, s.access_token).then(function (r) { return r.json(); })
+      .then(function (a) { var p = a && a[0]; if (!p || p.active !== true) { var e = new Error('inactive'); e.code = 'gate/inactive'; throw e; } s.prof = { uid: s.user.id, uname: p.uname, name: p.name, role: p.role, active: true }; save(s); return s; });
+  }
+  /* local copy of the platform (downloaded again only when the administrator publishes a new version) */
+  function idb() { return new Promise(function (res, rej) { var q = indexedDB.open('tania-gate', 1); q.onupgradeneeded = function () { q.result.createObjectStore('app'); }; q.onsuccess = function () { res(q.result); }; q.onerror = function () { rej(q.error); }; }); }
+  function cacheGet() { return idb().then(function (db) { return new Promise(function (res) { var r = db.transaction('app').objectStore('app').get('cur'); r.onsuccess = function () { res(r.result || null); }; r.onerror = function () { res(null); }; }); }).catch(function () { return null; }); }
+  function cachePut(v) { return idb().then(function (db) { return new Promise(function (res) { var t = db.transaction('app', 'readwrite'); t.objectStore('app').put(v, 'cur'); t.oncomplete = res; t.onerror = res; }); }).catch(function () {}); }
+  function gunzip(buf) {
+    var u = new Uint8Array(buf);
+    if (!(u[0] === 0x1f && u[1] === 0x8b)) return Promise.resolve(new TextDecoder().decode(u));
+    var ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(ds).text();
+  }
+  function fetchApp(s) {
+    return api('GET', '/rest/v1/wms_meta?select=data&id=eq.app', undefined, s.access_token).then(function (r) { return r.json(); }).then(function (a) {
+      var m = a && a[0] && a[0].data;
+      if (!m || !m.ver) { var e = new Error('no app'); e.code = 'gate/no-app'; throw e; }
+      return cacheGet().then(function (c) {
+        if (c && c.ver === m.ver && c.html) return c.html;
+        msg('جارٍ تحميل المنصة…', true); bar(5);
+        return api('GET', '/storage/v1/object/authenticated/' + BUCKET + '/' + (m.path || OBJ) + '?v=' + encodeURIComponent(m.ver), undefined, s.access_token).then(function (r) {
+          var total = +r.headers.get('content-length') || m.bytes || 0, got = 0, rd = r.body && r.body.getReader ? r.body.getReader() : null, parts = [];
+          if (!rd) return r.arrayBuffer();
+          var pump = function () { return rd.read().then(function (x) { if (x.done) return new Blob(parts).arrayBuffer(); parts.push(x.value); got += x.value.length; if (total) bar(Math.min(95, 5 + got / total * 90)); return pump(); }); };
+          return pump();
+        }).then(gunzip).then(function (html) {
+          if (html.indexOf('tania-supabase') < 0) throw new Error('الملف المحمّل ليس نسخة صحيحة من المنصة');
+          return cachePut({ ver: m.ver, html: html }).then(function () { return html; });
+        });
+      });
+    });
+  }
+  function enter(html) {
+    bar(100);
+    try { sessionStorage.setItem('tania_gate', '1'); } catch (e) {}
+    setTimeout(function () { document.open(); document.write(html); document.close(); }, 30);
+  }
+  function run(s) {
+    return token(s).then(profile).then(function (s2) {
+      if (ADMIN) return admin(s2);
+      return fetchApp(s2).then(enter);
+    });
+  }
+  /* administrator: publish a new version of the platform */
+  function admin(s) {
+    $('f').classList.add('hide'); $('adm').classList.remove('hide'); bar(null);
+    if (s.prof.role !== 'Administrator') { $('up').disabled = true; $('file').disabled = true; msg('رفع النسخ للمدير فقط'); }
+    else msg('مرحباً ' + (s.prof.name || s.prof.uname) + ' — اختر ملف المنصة الجديد ثم «رفع النسخة»', true);
+    $('open').onclick = function () { location.hash = ''; location.reload(); };
+    $('up').onclick = function () {
+      var f = $('file').files && $('file').files[0];
+      if (!f) { msg('اختر ملف HTML أولاً'); return; }
+      $('up').disabled = true; msg('جارٍ التحقق من الملف…', true); bar(10);
+      f.text().then(function (t) {
+        if (t.indexOf('tania-supabase') < 0 || t.indexOf('<html') < 0) throw new Error('هذا ليس ملف المنصة (Tania WMS مع Supabase)');
+        msg('جارٍ الضغط…', true); bar(30);
+        var gz = new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'));
+        return new Response(gz).blob().then(function (b) { return { b: b, n: t.length }; });
+      }).then(function (x) {
+        msg('جارٍ الرفع (' + Math.round(x.b.size / 1048576 * 10) / 10 + ' MB)…', true); bar(55);
+        return token(s).then(function (s2) {
+          return api('POST', '/storage/v1/object/' + BUCKET + '/' + OBJ, new Blob([x.b], { type: 'application/gzip' }), s2.access_token, { 'x-upsert': 'true', 'Content-Type': 'application/gzip', 'Cache-Control': 'no-store' })
+            .then(function () {
+              bar(85);
+              var ver = new Date().toISOString();
+              return api('POST', '/rest/v1/wms_meta?on_conflict=id', [{ id: 'app', data: { ver: ver, path: OBJ, bytes: x.b.size, chars: x.n, by: s2.prof.uname, at: ver } }], s2.access_token, { Prefer: 'resolution=merge-duplicates,return=minimal' }).then(function () { return ver; });
+            });
+        });
+      }).then(function (ver) { bar(100); msg('✓ تم نشر النسخة الجديدة (' + ver.slice(0, 16).replace('T', ' ') + ') — كل الأجهزة ستحمّلها عند الدخول القادم', true); $('up').disabled = false; })
+        .catch(function (e) { bar(null); msg(e.status ? errText(e) : (e.message || String(e))); $('up').disabled = false; });
+    };
+  }
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var id = $('u').value.trim().toLowerCase(), pw = $('p').value;
+    if (!id || !pw) return;
+    var email = id.indexOf('@') >= 0 ? id : id + '@' + DOMAIN;
+    busy(true); msg('جارٍ التحقق…', true);
+    api('POST', '/auth/v1/token?grant_type=password', { email: email, password: pw }).then(function (r) { return r.json(); })
+      .then(function (j) { var s = fromAuth(j); save(s); $('p').value = ''; return run(s); })
+      .catch(function (e) { if (e.code === 'gate/inactive') save(null); busy(false); bar(null); msg(errText(e)); });
+  });
+  /* already signed in on this device → straight in */
+  var s0 = load();
+  if (s0) { busy(true); msg('جارٍ الدخول…', true); run(s0).catch(function (e) { if (!e.net) save(null); busy(false); bar(null); msg(e.net ? errText(e) : ''); }); }
+  else $('u').focus();
+})();
+</script>
+</body>
+</html>
